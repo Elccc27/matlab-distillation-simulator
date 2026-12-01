@@ -1,0 +1,15 @@
+# MATLAB autosave and backup files
+*.asv
+*.m~
+
+# Generated figure (recreated by running distillation_sim)
+mccabe_thiele_benzene_toluene.png
+
+# MATLAB project artifacts
+slprj/
+sccprj/
+codegen/
+*.slxc
+
+# OS files
+.DS_Store
