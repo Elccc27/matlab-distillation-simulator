@@ -20,6 +20,8 @@ Benzene-toluene at 1 atm, relative volatility 2.45. Feed 50 mol% benzene, satura
 
 Design: 13 theoretical stages including the reboiler, that is 12 trays plus a reboiler. McCabe-Thiele and Gilliland agree within one stage.
 
+![McCabe-Thiele diagram](distillation.png)
+
 ## How to run
 
 Base MATLAB only, no toolboxes. From this folder, run:
@@ -39,7 +41,7 @@ It prints the results and saves the diagram as `mccabe_thiele_benzene_toluene.pn
 - `mccabe_thiele.m`, stage stepping
 - `plot_mccabe_thiele.m`, diagram
 - `validate_numerics.py`, independent Python cross-check of the numbers
-- `preview_mccabe_thiele.png`, the McCabe-Thiele diagram from my MATLAB run
+- `distillation.png`, the McCabe-Thiele diagram from my MATLAB run
 
 ## Notes
 
@@ -47,5 +49,4 @@ The numbers were cross-checked with an independent Python implementation (see `v
 
 ## Next steps
 
-- Run the demo case in MATLAB and replace the preview with the MATLAB figure.
 - Extend the VLE to a non-ideal system (IPA-water with Wilson or NRTL) so the tool can scope azeotropic separations.
