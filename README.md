@@ -51,11 +51,11 @@ It prints the azeotrope, checks the curve against published VLE points, and runs
 
 Case B is the point: above the azeotrope the equilibrium curve lies below y = x, so each stage enriches the liquid instead of stripping it, and the profile stalls. One column cannot cross the azeotrope, which is why the capstone used pressure-swing distillation.
 
-![IPA-water y-x diagram](preview_ipa_water_yx.png)
+![IPA-water y-x diagram](ipa_water_yx.png)
 
-![IPA-water T-x-y diagram](preview_ipa_water_txy.png)
+![IPA-water T-x-y diagram](ipa_water_txy.png)
 
-The two figures above are Python previews of the same data (see `validate_ipa.py`); run `ipa_water_azeotrope.m` in MATLAB to produce `ipa_water_yx.png` and `ipa_water_txy.png`.
+The two figures above are the MATLAB output of `ipa_water_azeotrope.m`.
 
 ### Wilson parameters
 
@@ -86,4 +86,5 @@ The numbers were cross-checked with an independent Python implementation (see `v
 - `ipa_mccabe_thiele.m`, stage stepping with a stage cap and pinch detection
 - `plot_ipa_vle.m`, y-x and T-x-y diagrams for the IPA-water system
 - `validate_ipa.py`, independent Python cross-check of the IPA-water numbers
-- `preview_ipa_water_yx.png`, `preview_ipa_water_txy.png`, Python previews of the IPA-water diagrams
+- `ipa_water_yx.png`, `ipa_water_txy.png`, MATLAB figures from the IPA-water demo
+- `preview_ipa_water_yx.png`, `preview_ipa_water_txy.png`, Python previews of the same diagrams
