@@ -65,7 +65,7 @@ The azeotrope matches the literature exactly. Away from it, my two-parameter Wil
 
 ## Notes
 
-I cross-checked my numbers with Python scripts (`validate_numerics.py` and `validate_ipa.py`). The methods here are the same preliminary methods I used to scope my capstone. This tool does not reproduce my Aspen Plus results, and I do not claim it does.
+The methods here are the same preliminary methods I used to scope my capstone. This tool does not reproduce my Aspen Plus results, and I do not claim it does.
 
 ## Next step I want to do
 
@@ -83,5 +83,4 @@ Extend the azeotrope demo to a second pressure, show the azeotrope shifting, and
 - `wilson_gamma.m`, `ipa_water_vle.m`: Wilson coefficients and IPA-water VLE
 - `ipa_mccabe_thiele.m`: stage stepping with a stage cap and pinch detection
 - `plot_ipa_vle.m`: y-x and T-x-y diagrams
-- `validate_numerics.py`, `validate_ipa.py`: my Python cross-checks
 - `distillation.png`, `ipa_water_yx.png`, `ipa_water_txy.png`: my MATLAB figures
