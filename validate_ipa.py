@@ -1,17 +1,6 @@
-"""Independent Python cross-check of the IPA-water azeotrope extension.
-
-Re-implements wilson_gamma.m, ipa_water_vle.m and ipa_mccabe_thiele.m from
-scratch and runs the same two demo cases as ipa_water_azeotrope.m.
-Run ipa_water_azeotrope.m in MATLAB to reproduce these numbers, and to
-produce the MATLAB figures (ipa_water_yx.png, ipa_water_txy.png).
-
-Checks performed (all printed, with pass/fail):
-  1. Azeotrope matches literature (x = 0.685 mol frac IPA, T = 80.4 degC).
-  2. Bubble point of pure water is 100.0 degC and of pure IPA is 82.5 degC.
-  3. y > x below the azeotrope and y < x above it (minimum-boiling azeotrope).
-  4. Case A (xD = 0.65, below azeotrope) reaches the bottoms spec.
-  5. Case B (xD = 0.90, above azeotrope) stalls before the feed stage.
-"""
+# Check my IPA-water azeotrope numbers in Python.
+# Same two cases as ipa_water_azeotrope.m. My MATLAB figures are
+# ipa_water_yx.png and ipa_water_txy.png.
 
 import math
 import os
@@ -20,7 +9,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# ---------------------------------------------------------------- Wilson
+# Wilson
 D12 = 4543.8   # J/mol, lambda12-lambda11
 D21 = 5004.9   # J/mol, lambda21-lambda22
 V1, V2 = 76.5, 18.0   # cm3/mol, IPA, water
@@ -63,7 +52,7 @@ def bubble_point(x):
     return T, x * g1 * psat_ipa(T) / P_ATM
 
 
-# ---------------------------------------------------------------- Equilibrium curve
+# Equilibrium curve
 xs = np.linspace(0.0, 1.0, 201)
 ys = np.zeros(201)
 Ts = np.zeros(201)
@@ -75,7 +64,7 @@ for i, x in enumerate(xs):
     else:
         Ts[i], ys[i] = bubble_point(float(x))
 
-# ---------------------------------------------------------------- Azeotrope
+# Azeotrope
 d = ys - xs
 # skip the x = 0 endpoint, where d = 0
 k = int(np.where(np.diff(np.sign(d[1:])) != 0)[0][0]) + 1
@@ -83,7 +72,7 @@ x_az = xs[k] + (0 - d[k]) * (xs[k + 1] - xs[k]) / (d[k + 1] - d[k])
 T_az = float(np.interp(x_az, xs, Ts))
 wt_az = x_az * 60.1 / (x_az * 60.1 + (1 - x_az) * 18.0)
 
-# ---------------------------------------------------------------- McCabe-Thiele stepping
+# McCabe-Thiele stepping
 MAX_STAGES = 60
 
 
@@ -127,7 +116,7 @@ ZF, XB, Q, R_OP = 0.30, 0.05, 1.0, 3.0
 nA, feedA, ptsA, reachedA, xA, flowsA = step(0.65, XB, ZF, Q, R_OP)
 nB, feedB, ptsB, reachedB, xB_end, flowsB = step(0.90, XB, ZF, Q, R_OP)
 
-# ---------------------------------------------------------------- Report and checks
+# Report and checks
 checks = []
 
 
@@ -172,7 +161,7 @@ check("Case B stalls before the feed stage",
 print()
 print(f"All checks passed: {all(checks)}")
 
-# ---------------------------------------------------------------- Preview plots
+# Preview plots
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

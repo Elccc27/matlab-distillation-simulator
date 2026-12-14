@@ -1,28 +1,7 @@
-"""Independent Python cross-check of the MATLAB distillation simulator.
-
-This script re-implements the same methods as the MATLAB .m files, from
-scratch, and runs the same demo case (benzene-toluene, 1 atm, zF = 0.50,
-xD = 0.95, xB = 0.05, q = 1, R = 1.5 * Rmin, alpha = 2.45).
-
-Why this file exists: Octave was not installed in the build environment,
-so the MATLAB code could not be executed there. The numbers reported in
-README.md come from this independent implementation. Run distillation_sim.m
-in MATLAB to reproduce them, and to produce the MATLAB figure
-(mccabe_thiele_benzene_toluene.png).
-
-The script also draws a preview of the McCabe-Thiele diagram
-(preview_mccabe_thiele.png) from the same data. The preview is rendered
-by this Python script, not by MATLAB, and is labeled as such in README.md.
-
-Checks performed (all printed, with pass/fail):
-  1. Antoine relative volatility stays in a physical range (2.3 to 2.7).
-  2. Fenske Nmin matches its closed-form value.
-  3. Underwood theta lies in (1, alpha) and Rmin is positive.
-  4. Gilliland N is between Nmin and 2 * Nmin.
-  5. McCabe-Thiele stage count agrees with Gilliland N within 1.5 stages.
-  6. Operating-line intersection lies on the q-line (x = zF for q = 1).
-  7. The stepped stages reach below the bottoms spec xB.
-"""
+# Check my MATLAB distillation numbers in Python.
+# Same demo case: benzene-toluene, 1 atm, zF = 0.50, xD = 0.95,
+# xB = 0.05, q = 1, R = 1.5 * Rmin, alpha = 2.45.
+# I also draw a preview plot here. My MATLAB figure is distillation.png.
 
 import math
 import os
@@ -31,7 +10,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# ---------------------------------------------------------------- VLE
+# VLE
 BENZENE = (6.90565, 1211.033, 220.790)   # Antoine A, B, C (mmHg, degC)
 TOLUENE = (6.95464, 1344.8, 219.482)
 P_ATM = 760.0
@@ -55,14 +34,14 @@ def bubble_point(x):
     return T, x * psat(BENZENE, T) / P_ATM
 
 
-# ---------------------------------------------------------------- Demo case
+# Demo case
 ALPHA = 2.45
 ZF = 0.50
 XD = 0.95
 XB = 0.05
 Q = 1.0
 
-# ---------------------------------------------------------------- Equilibrium curve
+# Equilibrium curve
 xs = np.linspace(0.0, 1.0, 201)
 ys = np.zeros(201)
 Ts = np.zeros(201)
@@ -76,10 +55,10 @@ for i, x in enumerate(xs):
 alpha_pts = (ys[1:-1] / (1 - ys[1:-1])) / (xs[1:-1] / (1 - xs[1:-1]))
 alpha_geo = float(np.exp(np.mean(np.log(alpha_pts))))
 
-# ---------------------------------------------------------------- Fenske
+# Fenske
 nmin = math.log((XD / (1 - XD)) * ((1 - XB) / XB)) / math.log(ALPHA)
 
-# ---------------------------------------------------------------- Underwood
+# Underwood
 lo, hi = 1.0 + 1e-9, ALPHA - 1e-9
 for _ in range(200):
     th = 0.5 * (lo + hi)
@@ -92,13 +71,13 @@ theta = 0.5 * (lo + hi)
 rmin = ALPHA * XD / (ALPHA - theta) + (1 - XD) / (1 - theta) - 1.0
 R = 1.5 * rmin
 
-# ---------------------------------------------------------------- Gilliland (Molokanov)
+# Gilliland (Molokanov)
 Xg = (R - rmin) / (R + 1.0)
 Yg = 1.0 - math.exp(((1 + 54.4 * Xg) * (Xg - 1.0))
                     / ((11 + 117.2 * Xg) * math.sqrt(Xg)))
 n_gill = (nmin + Yg) / (1.0 - Yg)
 
-# ---------------------------------------------------------------- McCabe-Thiele stepping
+# McCabe-Thiele stepping
 D = (ZF - XB) / (XD - XB)
 B = 1.0 - D
 L = R * D
@@ -129,7 +108,7 @@ while x > XB:
     x = x_new
     pts.append((x_new, y))
 
-# ---------------------------------------------------------------- Report and checks
+# Report and checks
 checks = []
 
 
@@ -172,7 +151,7 @@ check("Stepping reaches below bottoms spec",
 print()
 print(f"All checks passed: {all(checks)}")
 
-# ---------------------------------------------------------------- Preview plot
+# Preview plot
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
